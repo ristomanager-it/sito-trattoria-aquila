@@ -376,7 +376,8 @@ footer a{color:var(--oro)}
         box.innerHTML = "<b>Tutto esaurito.</b><br>Chiamaci per la lista d’attesa.";
         $("invia").disabled = true;
       } else {
-        box.innerHTML = "Restano <b>" + liberi + "</b> posti su " + CFG.capienza + ".";
+        // niente "X posti su capienza": il numero si mostra solo quando ne restano pochi (decisione 13/12)
+        if (liberi <= 30) box.innerHTML = "Restano solo <b>" + liberi + "</b> posti."; else box.style.display = "none";
         if (liberi <= 30) $("posti-hero").textContent = "Restano solo " + liberi + " posti.";
         if (ospiti + bimbi > liberi) { bimbi = 0; ospiti = Math.min(ospiti, liberi); aggiorna(); }
       }
