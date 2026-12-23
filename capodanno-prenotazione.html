@@ -265,7 +265,7 @@ textarea:focus{outline:none;border-color:var(--oro)}
         + '<div id="chips"></div>'
         + '<textarea id="note" rows="4" placeholder="Es. una persona celiaca, due bambini, un seggiolone, festeggiamo un compleanno…">' + esc(p.note || "") + '</textarea>'
         + '<button class="btn" id="salva-note">Invia le segnalazioni</button><div class="msg" id="msg-note"></div></div>')
-      + (ePranzo() ? '' : '<div class="card menu"><h3 style="text-align:center">Il menu della serata</h3>' + menu + '</div>')
+      + (ePranzo() ? '' : '<div class="card menu"><h3 style="text-align:center">Il menu della serata</h3>' + menu + '<details style="margin-top:18px"><summary style="cursor:pointer;color:var(--oro);text-align:center">Non mangiate pesce? Vedi il menu di carne</summary><div style="margin-top:18px"><div class="portata"><h4>Benvenuto al tavolo</h4><p>Polpettine di vitella fritte al limone</p><p>Crostino di pane alle noci con paté di fegatini e scorza d’arancia</p><p>Mini bun con battuta di chianina, maionese alla senape ed erba cipollina</p></div><div class="portata"><h4>Antipasti</h4><p>Carpaccio di chianina agli agrumi, finocchio croccante e olio del giardino di Campo Antico</p><p>Budino di carciofi e guanciale croccante su crema di patate di Avezzano</p></div><div class="portata"><h4>Primi</h4><p>Mezzi paccheri con crema di zucca mantovana, salsiccia e rosmarino</p><p>Crespella gratinata di ricotta e spinaci</p></div><div class="portata"><h4>Secondo</h4><p>Cilindro di faraona al rosmarino con la sua salsa, scarola ripassata con olive di Gaeta, capperi e pinoli</p></div><div class="portata"><h4>Mezzanotte</h4><p>Cotechino con lenticchie di Castelluccio di Norcia</p><p>Panettone di Campo Antico</p><p>Spumante</p></div></div></details></div>')
       + (Number(p.camere) > 0 ? '<div class="card"><h3>Il vostro weekend</h3><p>Le idee su cosa vedere giorno per giorno, con le mappe, sono qui: <a style="color:var(--oro)" href="capodanno-weekend.html?l=' + (L === LOCALI.campo ? 'campo' : 'aquila') + '">guida del weekend lungo</a>.</p></div>' : '')
       + (!ePranzo() && !(Number(p.pranzo_primo) > 0) && !chiusa ? '<div class="card"><h3>Pranzo del 1° gennaio</h3><p>Restate a pranzo da noi il primo dell’anno? Pranzo della tradizione alla Trattoria dell’Aquila alle 13:00, acqua, vino e bevande inclusi: 50 € a persona, bambini 25 €.</p><a class="btn" href="capodanno-pranzo.html?n=' + encodeURIComponent(p.cliente_nome || '') + '#prenota">Prenota il pranzo</a></div>' : '')
       + '<div class="card"><h3>Da sapere</h3>'
@@ -320,7 +320,7 @@ textarea:focus{outline:none;border-color:var(--oro)}
       setTimeout(carica, 600);
     };
 
-    var CHIPS = ["Allergia o intolleranza","Celiachia","Bambini","Seggiolone","Compleanno","Anniversario","Accesso con sedia a rotelle"];
+    var CHIPS = (ePranzo() ? [] : ["Menu di carne (quanti?)"]).concat(["Allergia o intolleranza","Celiachia","Bambini","Seggiolone","Compleanno","Anniversario","Accesso con sedia a rotelle"]);
     $("chips").innerHTML = CHIPS.map(function(c){ return '<button type="button" class="chip">' + esc(c) + '</button>'; }).join("");
     Array.prototype.forEach.call(document.querySelectorAll(".chip"), function(c){
       c.onclick = function(){ var t = $("note"); t.value = (t.value.trim() ? t.value.trim() + "\n" : "") + c.textContent + ": "; t.focus(); };

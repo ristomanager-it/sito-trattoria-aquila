@@ -139,6 +139,13 @@ footer a{color:var(--oro)}
 <div class="portata"><h4>Secondo</h4><p>Turbante di rombo con la sua salsa, scarola ripassata con olive di Gaeta, capperi e pinoli</p></div>
 <div class="portata"><h4>Mezzanotte</h4><p>Cotechino con lenticchie di Castelluccio di Norcia</p><p>Panettone di Campo Antico</p><p>Spumante</p></div>
     </div></details>
+    <details class="apri"><summary>Non mangiate pesce? Vedi il menu di carne</summary><div class="dentro">
+<div class="portata"><h4>Benvenuto al tavolo</h4><p>Polpettine di vitella fritte al limone</p><p>Crostino di pane alle noci con paté di fegatini e scorza d’arancia</p><p>Mini bun con battuta di chianina, maionese alla senape ed erba cipollina</p></div>
+<div class="portata"><h4>Antipasti</h4><p>Carpaccio di chianina agli agrumi, finocchio croccante e olio del giardino di Campo Antico</p><p>Budino di carciofi e guanciale croccante su crema di patate di Avezzano</p></div>
+<div class="portata"><h4>Primi</h4><p>Mezzi paccheri con crema di zucca mantovana, salsiccia e rosmarino</p><p>Crespella gratinata di ricotta e spinaci</p></div>
+<div class="portata"><h4>Secondo</h4><p>Cilindro di faraona al rosmarino con la sua salsa, scarola ripassata con olive di Gaeta, capperi e pinoli</p></div>
+<div class="portata"><h4>Mezzanotte</h4><p>Cotechino con lenticchie di Castelluccio di Norcia</p><p>Panettone di Campo Antico</p><p>Spumante</p></div>
+    <p class="nota">Stesso prezzo del cenone di pesce. Lo scegliete nel modulo di prenotazione.</p></div></details>
   </div>
 </section>
 
@@ -198,6 +205,15 @@ footer a{color:var(--oro)}
       </div>
       <div><label for="telefono">Telefono</label><input type="tel" id="telefono" autocomplete="tel"></div>
       <div><label for="email">Email</label><input type="email" id="email" autocomplete="email"></div>
+      <div id="riga-carne">
+        <label for="carne-val">Menu di carne <span style="font-weight:400">(per chi non mangia pesce, stesso prezzo)</span></label>
+        <div class="ospiti">
+          <button type="button" id="cmeno" aria-label="Un menu di carne in meno">−</button>
+          <output id="carne-val" aria-live="polite">0</output>
+          <button type="button" id="cpiu" aria-label="Un menu di carne in più">+</button>
+        </div>
+        <p class="nota" style="margin:6px 0 0;font-size:14px;color:var(--muto)">Quanti adulti vogliono il menu di carne? Agli altri serviamo quello di pesce.</p>
+      </div>
       <div><label for="note">Note</label><textarea id="note" rows="3" placeholder="Siete un gruppo? Scrivete i nomi degli amici che prenotano con voi. Bambini sotto i 4 anni, allergie, orario di arrivo…"></textarea>
         <p class="nota" style="margin:6px 0 0">In gruppo ognuno può prenotare e pagare il proprio acconto: scrivete qui i nomi degli altri e vi mettiamo allo stesso tavolo.</p></div>
       <div class="msg ko" id="avviso-camere" hidden style="font-size:15px"></div>
@@ -535,10 +551,18 @@ footer a{color:var(--oro)}
   setTimeout(function(){ if ($("modulo").hidden && $("chiuso").hidden) nonCaricato(); }, 8000);
 
   function errore(t){ $("msg").className = "msg ko"; $("msg").textContent = t; }
+  // menu di carne: quanti adulti lo vogliono; finisce nelle note della prenotazione come [Menu carne: N]
+  var carne = 0;
+  function disegnaCarne(){ if (carne > adulti) carne = adulti; $("carne-val").textContent = carne; }
+  $("cmeno").onclick = function(){ if (carne > 0) carne--; disegnaCarne(); };
+  $("cpiu").onclick = function(){ if (carne < adulti) carne++; disegnaCarne(); };
+  $("modulo").addEventListener("click", function(){ setTimeout(disegnaCarne, 0); });
   $("modulo").addEventListener("submit", async function(ev){
     ev.preventDefault();
     if (inviando) return;
     var nome = $("nome").value.trim(), cognome = $("cognome").value.trim(), tel = $("telefono").value.replace(/[^\d+]/g, ""), email = $("email").value.trim(), note = $("note").value.trim();
+    disegnaCarne();
+    if (carne) note = ("[Menu carne: " + carne + "] " + note).trim();
     if (!nome || !cognome) return errore("Scrivi nome e cognome.");
     if (tel.replace(/\D/g, "").length < 8) return errore("Controlla il numero di telefono.");
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return errore("Controlla l’email.");
